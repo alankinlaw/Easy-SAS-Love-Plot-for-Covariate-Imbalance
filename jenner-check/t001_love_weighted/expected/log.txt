@@ -1,0 +1,60 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA table
+
+NOTE: Processing inline DATALINES (13 lines)
+
+NOTE: Read 13 rows from DATALINES.
+NOTE: Wrote table (13 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+MLOGIC(LOVE):  Beginning execution.
+MLOGIC(LOVE):  Parameter WORKING_DIRECTORY has value .
+MLOGIC(LOVE):  Parameter SORTCHOICE has value sorted
+MLOGIC(LOVE):  Parameter METHOD has value w
+MLOGIC(LOVE):  Parameter THRESHOLD has value .1
+MLOGIC(LOVE):  Parameter HORIZONTAL has value bands
+NOTE: DATA _null_
+
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=640px, height=480px, format=SVG).
+NOTE: DATA table_original
+
+
+NOTE: Read 13 rows from table.
+NOTE: Wrote table_original (13 rows, 8 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Macro variable LOWERBOUND =     -0.8
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Macro variable UPPERBOUND =      0.8
+NOTE: PROC SQL statement used.
+MPRINT(LOVE):   proc sort data=table_original out=table_sorted; by descending crude; run;
+MPRINT(LOVE):   proc sgplot data=table_sorted noborder;
+MPRINT(LOVE):   refline -.1 .1 / name="reflines" legendlabel = "Thresholds" axis=x lineattrs=(pattern=dot color=black);
+MPRINT(LOVE):   refline 0 / axis=x lineattrs=(color=black);
+MPRINT(LOVE):   scatter y=covariate x=crude / name="scatter1" legendlabel="Crude" markerattrs=(symbol=diamond color=black) markeroutlineattrs=(color=black thickness=2);
+MPRINT(LOVE):   scatter y=covariate x=post / name="scatter2" legendlabel="Weighted" markerattrs=(symbol=circlefilled color=black);
+MPRINT(LOVE):   yaxistable covariate / location=outside position=left valuejustify=left valueattrs=(size=7) nolabel labelattrs=(size=8);
+MPRINT(LOVE):   xaxis min=    -0.8 max=     0.8 values=(    -0.8 to      0.8 by .2) label='Standardized mean difference' ;
+MPRINT(LOVE):   yaxis colorbands=even colorbandsattrs=(color=black transparency=0.95) fitpolicy=none valueattrs=(size=7) reverse display=none;
+MPRINT(LOVE):   keylegend "scatter1" "scatter2" "reflines" / location=inside position=bottomright outerpad=15 opaque down=3;
+MPRINT(LOVE):   run;
+NOTE: PROC SORT data=table_original
+
+NOTE: Read 13 rows from table_original.
+NOTE: Wrote table_sorted (13 rows, 8 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC SGPLOT data=table_sorted
+
+NOTE: PROC SGPLOT output written to: ./ods_output/love_sorted_Weighted_.1_bands_20200101T120000.svg
