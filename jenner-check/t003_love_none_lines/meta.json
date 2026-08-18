@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_love_none_lines",
+  "source_file": "love.sas + run_love_example.sas",
+  "source_blob_sha": "4cf00f8263d886a2390a83605c0c5c8519ae3b20",
+  "source_commit": "a9a23f40e20667cf1209735beb9966ac38bbfda1",
+  "notes": "The %love macro (love.sas) inlined unmodified, called with method=n (crude-only, per the README's documented method=n option -- none of the three run_love_example.sas calls use method=n, so this call was written from the macro's own documented parameter contract instead of copied from an existing call), sortchoice=original, horizontal=lines. Data is the same published Mitchell et al. 2019 Oncologist table used in t001/t002. Only edits: inlined the macro instead of %include, and working_directory changed from C:\\Users\\akinlaw to '.'. Exercises the single-scatter-series (crude data only) + grid-lines eye-guide code path, and the sortchoice=original branch (table_original used directly rather than table_sorted)."
+}

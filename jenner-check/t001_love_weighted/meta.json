@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_love_weighted",
+  "source_file": "love.sas + run_love_example.sas",
+  "source_blob_sha": "4cf00f8263d886a2390a83605c0c5c8519ae3b20",
+  "source_commit": "a9a23f40e20667cf1209735beb9966ac38bbfda1",
+  "notes": "The %love macro (love.sas) inlined unmodified, called with the first example from run_love_example.sas: method=w (weighted), sortchoice=sorted, default threshold (0.1) and horizontal (bands). Data is the published standardized-mean-difference table from Mitchell et al. 2019 Oncologist (doi:10.1634/theoncologist.2019-0338), copied verbatim from run_love_example.sas -- aggregate published data, not individual-level records. Only edits: the %include of love.sas was replaced by inlining the macro body directly, and working_directory was changed from the author's local Windows path (C:\\Users\\akinlaw) to '.' so the bundle runs anywhere. Exercises the two-scatter-series + threshold-reflines + colorbands code path (method=Weighted, threshold<>0, horizontal=bands)."
+}

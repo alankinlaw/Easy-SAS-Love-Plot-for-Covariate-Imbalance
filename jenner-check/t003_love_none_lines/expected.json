@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-08-18T00:00:00Z",
+  "_captured_run_id": "r_6616f4c3c22c4da1a5e6f3ca7dfafd37",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote table (13 rows, 3 columns).",
+    "NOTE: Wrote table_original (13 rows, 8 columns).",
+    "NOTE: Wrote table_sorted (13 rows, 8 columns).",
+    "NOTE: PROC SGPLOT output written to: ./ods_output/love_original_n_.1_lines_20200101T120000.svg"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
